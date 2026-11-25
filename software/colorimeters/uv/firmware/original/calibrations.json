@@ -1,0 +1,29 @@
+{
+  "Protein": {
+    "units": "mg/mL",
+    "led": "275",
+    "fit_type": "linear",
+    "fit_coef": [
+      1.55990706936608,
+      0.0
+    ],
+    "range": {
+      "min": 0.0
+    },
+    "channel": 2
+  },
+  "dsDNA": {
+    "units": "ng/µL",
+      "led": 255,
+      "fit_type": "linear",
+      "fit_coef": [
+        51.09272427260531,
+        0.0
+        ],
+      "range": {
+        "min": 0.0
+      },
+      "channel": 2
+    }
+}
+

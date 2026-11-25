@@ -1,0 +1,159 @@
+--- backup: src/light_sensor.py (IO Rodeo v0.1.1)
++++ device: src/light_sensor.py (patched 2026-11-24)
+@@ -21,6 +21,9 @@
+ 
+     def __init__(self, i2c):
+ 
++        # One register read per loop, shared by display + serial CSV (None = read live)
++        self._raw_cache = None
++
+         # Set up light sensor
+         try:
+             self._device = adafruit_tsl2591.TSL2591(i2c)
+@@ -30,7 +33,21 @@
+         self.integration_time = self.DEFAULT_INTEGRATION_TIME 
+         self.channel = 0
+ 
++    def latch(self):
++        # Read (full, ir) counts once; value/values/irradiance use them until unlatch()
++        self._raw_cache = self._device.raw_luminosity
++        return self._raw_cache
++
++    def unlatch(self):
++        self._raw_cache = None
++
+     @property
++    def raw(self):
++        if self._raw_cache is not None:
++            return self._raw_cache
++        return self._device.raw_luminosity
++
++    @property
+     def max_counts(self):
+         if self.integration_time == adafruit_tsl2591.INTEGRATIONTIME_100MS:
+             return self.TSL2591_MAX_COUNT_100MS 
+@@ -39,7 +56,7 @@
+ 
+     @property
+     def value(self):
+-        value = self._device.raw_luminosity[self.channel]
++        value = self.raw[self.channel]
+         if value >= self.max_counts:
+             raise LightSensorOverflow('light sensor reading > max_counts')
+         #print(value)
+@@ -47,7 +64,7 @@
+ 
+     @property
+     def values(self):
+-        values = self._device.raw_luminosity
++        values = self.raw
+         for v in values:
+             if v >= self.max_counts:
+                 raise LightSensorOverflow('light sensor reading > max_counts')
+@@ -59,7 +76,7 @@
+ 
+     @property
+     def irradiance(self):
+-        raw_value = self._device.raw_luminosity[0]/(self.again*self.atime)
++        raw_value = self.raw[0]/(self.again*self.atime)
+         return raw_value*self.IRRADIANCE_COEFF
+ 
+     @property
+--- backup: src/colorimeter.py (IO Rodeo v0.1.1)
++++ device: src/colorimeter.py (patched 2026-11-24)
+@@ -35,6 +35,9 @@
+             ]
+             
+     def __init__(self):
++
++        # Serial CSV output: time of last DATA line (None = print header first)
++        self._csv_last = None
+ 
+         # Screens
+         self.measurement_screen = None
+@@ -265,8 +268,67 @@
+             return
+         if event.key_number == constants.BUTTON['menu']: 
+             self.mode = Mode.MENU
++
++    def print_csv_header(self):
++        print('HEADER,device_time_s,mode,gain_90,itime_90,gain_180,itime_180,' +
++              'full_90,ir_90,full_180,ir_180,max_counts_90,max_counts_180,' +
++              'value_90,value_180,units,norm_180')
++
++    def csv_value(self, value):
++        if value is None or value == '___.__':
++            return ''
++        if isinstance(value, float):
++            return '%.6g' % value
++        return str(value)
+ 
++    def maybe_print_csv(self):
++        # One DATA line per new sensor reading: wait at least the longest
++        # integration time between lines so each line holds fresh counts.
++        # Read-only: never changes settings.
++        now = time.monotonic()
++        s90 = self.light_sensor_90
++        s180 = self.light_sensor_180
++        period = max(s90.atime, s180.atime) / 1000.0
++        if self._csv_last is not None and (now - self._csv_last) < period:
++            return
++        self._csv_last = now
++        try:
++            full_90, ir_90 = s90.raw
++            full_180, ir_180 = s180.raw
++            try:
++                value = self.measurement.value
++            except Exception as error:
++                value = 'ERR ' + str(error)
++            if isinstance(value, tuple):
++                value_90, value_180 = value
++            else:
++                value_90, value_180 = value, None
++            norm = getattr(self.measurement, 'norm_sample_180', None)
++            fields = [
++                'DATA',
++                '%.3f' % now,
++                str(self.measurement.name),
++                str(constants.GAIN_TO_STR.get(s90.gain, s90.gain)),
++                str(constants.INTEGRATION_TIME_TO_STR.get(s90.integration_time, s90.integration_time)),
++                str(constants.GAIN_TO_STR.get(s180.gain, s180.gain)),
++                str(constants.INTEGRATION_TIME_TO_STR.get(s180.integration_time, s180.integration_time)),
++                str(full_90),
++                str(ir_90),
++                str(full_180),
++                str(ir_180),
++                str(s90.max_counts),
++                str(s180.max_counts),
++                self.csv_value(value_90),
++                self.csv_value(value_180),
++                str(self.measurement.units or ''),
++                self.csv_value(None if norm is None else float(norm)),
++                ]
++            print(','.join(fields))
++        except Exception as error:
++            print('CSVERR,' + str(error))
++
+     def run(self):
++        self.print_csv_header()
+         while True:
+ 
+             # Deal with any button presses
+@@ -274,8 +336,15 @@
+ 
+             # Update display based on the current operating mode
+             if self.mode == Mode.MEASURE:
+-                self.measurement_screen.update(self.measurement, self.battery_monitor)
+-                self.measurement_screen.show()
++                try:
++                    self.light_sensor_90.latch()
++                    self.light_sensor_180.latch()
++                    self.measurement_screen.update(self.measurement, self.battery_monitor)
++                    self.measurement_screen.show()
++                    self.maybe_print_csv()
++                finally:
++                    self.light_sensor_90.unlatch()
++                    self.light_sensor_180.unlatch()
+ 
+             elif self.mode == Mode.MENU:
+                 self.menu_screen.show()
