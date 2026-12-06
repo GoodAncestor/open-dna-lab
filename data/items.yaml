@@ -424,8 +424,9 @@ sequencing:
         name: NEBNext Companion Module v2 for ONT Ligation Sequencing
         vendor: New England Biolabs
         part: E7672S
-        price: 1275
-        confidence: estimated
+        price: 760
+        confidence: verified
+        source: NEB invoice, line 10, received 2026-12-05 (operator)
         pack: 24 reactions
         kit_item: true
         storage: >
@@ -821,8 +822,7 @@ bench_equipment:
     name: ONiLAB adjustable single-channel micropipette, 1-10 uL
     confidence: verified
     source: colby-confirmed-2026-09-07
-    flag: uncalibrated
-    approved: true
+    calibrated: Gravimetric check done 2026-12-05 (operator). Record method and results in the private run record.
     note: >
       Confirmed owned 2026-09-07. Covers the 1 uL handling that LSK114 and
       fluorometric assays require. 1 uL sits at the very bottom of its range,
@@ -833,16 +833,14 @@ bench_equipment:
     price: 26.99
     confidence: verified
     source: amazon-order-2026-01-26
-    flag: uncalibrated
-    approved: true
+    calibrated: Gravimetric check done 2026-12-05 (operator). Record method and results in the private run record.
 
   - id: pipette-1000
     name: ONiLAB adjustable single-channel micropipette, 100-1000 uL
     price: 27.99
     confidence: verified
     source: amazon-order-2026-01-26
-    flag: uncalibrated
-    approved: true
+    calibrated: Gravimetric check done 2026-12-05 (operator). Record method and results in the private run record.
 
   - id: mini-centrifuge
     name: ONiLAB Scientific mini centrifuge
@@ -1034,12 +1032,12 @@ gaps:
     vendor: New England Biolabs
     part: B9211S
     variant: Recombinant Albumin, Molecular Biology Grade, glycerol-free, 20 mg/ml
-    priority: high
-    price: 43
-    confidence: estimated
+    price: 64
+    confidence: verified
+    source: NEB invoice, line 20, received 2026-12-05 (operator)
     status: >
-      IN CART at NEB 2026-09-08 alongside the NEBNext Companion Module v2.
-      Left on the buy list until the order is placed.
+      Received, 12 mg, $64 invoice price (operator, 2026-12-05). Removed from
+      the buy list.
     storage: Follow the supplier label. Aliquot; avoid repeated freeze-thaw.
     options:
       - {source: "Thermo Fisher direct, thermofisher.com/order/catalog/product/AM2616", price: 157, confidence: verified, note: "$156.65; list $170. 1 x 50 mg at 50 mg/mL. The exact part ONT names."}
