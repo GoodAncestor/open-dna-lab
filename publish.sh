@@ -43,6 +43,7 @@ declare -a PAGES=(
   "$SITE/sequencing-protocol.md:protocol.html"
   "$SITE/adapted-methods.md:adaptations.html"
   "$SITE/colorimetry-protocol.md:colorimetry.html"
+  "$SITE/colorimeters.md:colorimeters.html"
 )
 
 echo "==> validate register"

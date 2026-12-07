@@ -879,7 +879,8 @@ NAV_PAGES = [("index.html", "Overview"), ("inventory.html", "Inventory"),
              ("buy-list.html", "Buy list"), ("software.html", "Software"),
              ("open-questions.html", "Open questions"),
              ("protocol.html", "Protocol"),
-             ("colorimetry.html", "Colorimetry")]
+             ("colorimetry.html", "Colorimetry"),
+             ("colorimeters.html", "Instruments")]
 
 def render_nav(active):
     links = "".join(
