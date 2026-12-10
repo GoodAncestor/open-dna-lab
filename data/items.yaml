@@ -470,6 +470,20 @@ library_prep:
       equivalence for LSK114 is UNVERIFIED and would need a measured recovery
       comparison before it is trusted.
 
+  - id: priming-kit
+    name: Flow Cell Priming Kit
+    vendor: Oxford Nanopore
+    part: EXP-FLP004
+    variant: 8,000 uL Flow Cell Flush + 200 uL Flow Cell Tether, six primings
+    price: 57
+    confidence: verified
+    source: "ONT US store, checked 2026-12-10 at https://store.nanoporetech.com/us/flow-cell-priming-kit-004.html"
+    priority: medium
+    notes: >
+      SQK-LSK114 carries priming reagents for six primings, and every wash
+      and reload uses one. Four cells take four primings. Buy this before a
+      seventh priming is needed, so reloads stay open.
+
 extraction:
   - id: edta-tubes
     name: EDTA vacutainer tubes, purple top

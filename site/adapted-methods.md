@@ -160,6 +160,18 @@ The former 20–40 Gb yield, three-to-four-cell 30× estimate, and 30–50× tar
 
 **Current status:** Wash and enrichment experiments remain in scope. Neither a fixed clock time nor a fixed occupancy threshold guarantees benefit. A wash clears blocked pores. It does not restore spent pores, so washes cannot add output beyond the cell's pore supply.
 
+## Topping up a run without a wash
+
+**Departure:** Pause a run, add more of the same person's library through the SpotON port, and resume. No wash and no new priming.
+
+**Access reason:** One kit has priming reagents for six primings. A top-up uses none.
+
+**Possible failure:** Air over the sensor array, or no gain when the pores are blocked. ONT has no public LSK114 MinION procedure for this step. Community training material describes it.
+
+**Test:** Top up only when occupancy is low and most pores are available. Compare output in the hour before and after. Wash instead when unavailable pores build up.
+
+**Current status:** Proposed for the first two-person run, 2026-12-10.
+
 ## Recording an adaptation
 
 Record the original proposal, practical reason, exact departure, expected benefit, possible failure, and validation measurement. Add the outcome, uncertainty, and next revision after the run. Publish useful failures as well as methods that work, after reviewing the material for personal data.

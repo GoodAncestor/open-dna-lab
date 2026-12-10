@@ -152,7 +152,7 @@ The MinION Mk1D pack includes five FLO-MIN114 flow cells and one SQK-LSK114 kit 
 | 5 | Reserve. Repeat a failed cell, or add depth for one person. | 1 | 1 |
 | — | Spare reaction | 1 | — |
 
-Budget one load per reaction until you measure the first finished library. Two loads need at least 600 ng of finished library. New users often recover 350–500 ng. A second load also needs a second priming, and the kit's priming reagents limit reloads (see section 6).
+Budget one load per reaction until you measure the first finished library. Two loads need at least 600 ng of finished library. New users often recover 350–500 ng. A wash and reload needs another priming. Section 6 plans the primings.
 
 Give each person their own flow cells. Wash and reload a cell only with the same person's library. A wash removes most of the previous library but can leave some, and stray reads from another person can appear as variants.
 
@@ -207,7 +207,20 @@ After adapter ligation, clean up with the kit's Long Fragment Buffer or Short Fr
 
 Watch the first hour of each run: pore activity, read count, quality, and read length. Keep a productive run going. Stop and wash the cell only if the run is clearly poor. Find the cause before you load more library.
 
-**Count the primings before you plan reloads.** Each priming uses the kit's Flow Cell Flush and Flow Cell Tether, including priming after a wash. One SQK-LSK114 kit has enough for about six primings. Confirm this against the kit's contents list. Four cells with one reload each need eight primings. Plan one load per cell, or buy ONT's Flow Cell Priming Kit (EXP-FLP004) before any reloads. [ONT SQK-LSK114 bench instructions](https://nanoporetech.com/document/genomic-dna-by-ligation-sqk-lsk114).
+**Plan the primings before the first load.** Each priming uses 1,170 µL of Flow Cell Flush and 30 µL of Flow Cell Tether, including priming after a wash. One SQK-LSK114 kit has 8,000 µL of Flush and 200 µL of Tether, which is six primings. [ONT kit contents](https://store.nanoporetech.com/us/ligation-sequencing-kit-v14.html) · [ONT SQK-LSK114 bench instructions](https://nanoporetech.com/document/genomic-dna-by-ligation-sqk-lsk114)
+
+1. Prime and load each of the four cells once. This uses four primings.
+2. Load the full amount for long DNA: 300 ng of finished library from 1 µg of input. [ONT loading guidance](https://nanoporetech.com/document/requirements/lig-seq-input-load)
+3. Keep a productive run going. Use the light shield and MinKNOW's automatic pore selection.
+4. If occupancy falls while most pores are still available, pause the run. Add more of the same person's library through the SpotON port, then resume. This top-up uses no priming reagents.
+5. If unavailable pores build up, wash the cell and reload it. This uses one priming.
+6. Spend the fifth and sixth primings on targeted washes or on the reserve cell.
+
+**Buy the Flow Cell Priming Kit, EXP-FLP004, before you need a seventh priming.** It costs $57 and adds six primings. [ONT store](https://store.nanoporetech.com/us/flow-cell-priming-kit-004.html)
+
+ONT has no public LSK114 MinION procedure for the wash-free top-up in step 4. The [adaptation register](/adaptations) records it as a departure.
+
+Shearing the DNA to about 30 kb is optional. ONT's blood workflow shears to about 30 kb, and longer fragments are harder to unblock. The gain per MinION load is not measured for this bench. Shearing costs long-range phasing and repeat spanning. Skip the Short Fragment Eliminator. It removes fragments below about 25 kb and costs DNA. [ONT chemistry technical document](https://nanoporetech.com/document/chemistry-technical-document)
 
 Preserve native DNA for methylation analysis. PCR amplification and bisulfite conversion are excluded from this preparation. Do not substitute an amplification workflow to rescue a sample intended for native methylation measurement.
 
