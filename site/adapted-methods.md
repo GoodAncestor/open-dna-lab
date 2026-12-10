@@ -88,9 +88,21 @@ The [caffeine and vitamin C exercises](/colorimetry) remain useful instrument te
 
 **Possible failure:** A poor first run can come from the extraction or the library preparation. A Lambda control would separate the two.
 
-**Test:** Record extraction QC before the library. Measure the finished library. Watch the first hour of the run. If it looks poor, stop, wash, and find the cause before you load more library.
+**Test:** Record extraction QC before the library. Prepare the first library alone and measure it. Watch the first hour of the run while it continues. If the run is clearly poor, stop, wash, and find the cause before you load more library.
 
 **Current status:** Chosen for the first two-person run on 2026-12-05.
+
+## Recombinant albumin in the priming mix
+
+**Departure:** Use NEB B9211S, a recombinant human albumin at 20 mg/mL, in place of the bovine serum albumin that ONT names (Invitrogen AM2616, 50 mg/mL).
+
+**Access reason:** B9211S was approved and bought. It is glycerol-free. ONT calls the BSA addition recommended, not required.
+
+**Possible failure:** Lower output than ONT-specified BSA would give. The worst case is the output of a run without BSA.
+
+**Test:** Add about 240 µg, which is about 12 µL of B9211S. Record the albumin used for each priming. Compare the pore occupancy and output with ONT's typical figures.
+
+**Current status:** Chosen for the first two-person run. Confirmed 2026-12-10.
 
 ## Mixing, tube types, and elution
 
@@ -120,7 +132,7 @@ PacBio requires Protein LoBind tubes for the blood extraction. It states that DN
 
 ## Limited-force centrifuge
 
-The owned mini centrifuge reaches 2,680 × g. The cited PacBio blood procedure includes a 10,000 × g recovery spin. Borrowing a suitable centrifuge or testing another recovery method remain options.
+The owned mini centrifuge reaches 2,680 × g. The cited PacBio blood procedure includes a 10,000 × g recovery spin. For the first two-person run, borrow a centrifuge that reaches 10,000 × g. Test a lower-force recovery method later, on spare blood.
 
 Record the retained liquid or DNA on the disk and the recovered mass when comparing a lower-force method. Increasing time does not automatically reproduce the reference recovery. Confirm the kit-specific step before designing that comparison.
 

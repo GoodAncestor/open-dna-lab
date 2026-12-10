@@ -2,7 +2,7 @@
 title: Prepare a native genome and methylome run
 sub: From our assembled bench to a private DNA-Report
 status: Preparation protocol for a two-person run; end-to-end bench validation pending
-updated: 2026-12-05
+updated: 2026-12-10
 badge: Preparation
 ---
 
@@ -52,17 +52,17 @@ The owned pipettes cover 1–1,000 µL. Check each pipette by weight before firs
 6. Convert mass to volume. At about 22 °C, 1 mg of water is about 1.003 µL.
 7. Calculate the mean error and the coefficient of variation. Compare them with the manufacturer's limits or ISO 8655.
 
-Use a balance that reads 0.1 mg for the 1–10 µL pipette. A 0.01 g scale cannot resolve these volumes.
+Use a balance that reads 0.1 mg for the 1–10 µL pipette. A 0.01 g scale cannot resolve these volumes. A 0.1 mg balance finds gross errors at 1 µL. An ISO 8655 check at 1 µL needs a balance that reads 0.001 mg.
 
 A water bath or dry block needs a documented temperature check before substitution for a thermal cycler.
 
-The owned mini centrifuge reaches 2,680 × g. Review the higher-force recovery step in the cited extraction method. The owned Protein LoBind tubes match that extraction procedure, while ONT lists DNA LoBind for library preparation. These stage-specific gaps and alternatives are in the [adaptation register](/adaptations).
+**Borrow a centrifuge that reaches 10,000 × g before you extract.** The cited extraction method recovers DNA from the disk with a 10,000 × g spin. The owned mini centrifuge reaches 2,680 × g. The owned Protein LoBind tubes match that extraction procedure, while ONT lists DNA LoBind for library preparation. These stage-specific gaps and alternatives are in the [adaptation register](/adaptations).
 
 Use the current [Mk1D device and IT requirements](https://nanoporetech.com/document/requirements/minion-mk1d-it-reqs) and [user manual](https://nanoporetech.com/document/minion-mk1d-user-manual/). The Mk1D requires a supported USB-C connection. Record the hardware-check report and flow-cell-check report. Check the current replacement conditions before loading a cell with a failed check.
 
 Seat the configuration test cell flat and fully before a hardware check. Two early checks on this bench failed, and MinKNOW read the test cell's chip ID as 0. After the cell was reseated, the check passed on 2026-12-05.
 
-ONT recommends a Lambda control experiment for new users. This plan skips it. Kit reactions and flow cells limit this project. Sample DNA is plentiful: one blood draw gives many 200 µL aliquots, each with 3–10 µg of DNA. The first sample library is the test run. Watch its first hour before you commit the cell. The [adaptation register](/adaptations) records this departure.
+ONT recommends a Lambda control experiment for new users. This plan skips it. Kit reactions and flow cells limit this project. Sample DNA is plentiful: one blood draw gives many 200 µL aliquots, each with 3–10 µg of DNA. The first sample library is the test run. Watch its first hour while the run continues. The [adaptation register](/adaptations) records this departure.
 
 ## 3. Establish usable DNA measurements
 
@@ -101,7 +101,19 @@ A sequencing pilot is optional. Its read-length distribution also reflects libra
 
 ## 4. Collect and extract the sample
 
-**Arrange the blood draw with a qualified professional.** Establish suitable blood handling, protective equipment, surface cleaning, sharps disposal, and biological waste arrangements before collection.
+**Arrange a venous blood draw with a qualified professional.** Do not draw blood with insulin syringes. A fingerstick microtainer holds 250–500 µL, which is only one or two extractions.
+
+**Never mix extraction waste with bleach.** Two of the extraction buffers contain guanidine salts. Guanidine and bleach together release toxic gas. Collect the buffer waste separately and dispose of it as chemical waste. Have gloves, a sharps container, a spill kit, and an exposure plan ready before collection.
+
+**Get written consent from each donor before the draw.** Record who can see the results, what reuse is allowed, and how to delete the data.
+
+Keep the two donors' samples apart:
+
+1. Label each tube with the private sample code in front of the donor.
+2. Open only one donor's tubes at a time.
+3. Run one extraction blank with reagents and no blood.
+4. After sequencing, confirm that the cells from one person agree on common variants.
+5. Use only private sample codes in MinKNOW, file names, and run reports.
 
 1. Record the tissue, tube type, collection time, and preservation conditions under the private sample code.
 2. Follow the selected extraction document for transport, storage, and sample input.
@@ -113,13 +125,13 @@ For the cited PacBio blood procedure, follow its vortexing steps during lysis an
 
 **Pause if the eluate fails QC or remains heterogeneous.** Use the extraction document's troubleshooting guidance. Record repeat measurements after any cleanup. Reassess the available mass before continuing.
 
-**Freeze blood as soon as possible after the draw.** The PacBio procedure limits storage at 4 °C to 2 days or fewer. It reports no systematic difference in DNA QC or sequencing results between fresh and frozen blood.
+**Extract the DNA within 2 days of the draw.** The PacBio procedure limits blood storage at 4 °C to 2 days or fewer. It reports no systematic difference in DNA QC or sequencing results between fresh and frozen blood. That comparison does not establish months of storage in a −20 °C chest freezer. Keep extracted DNA as the long-term store, and freeze spare blood aliquots only as a backup.
 
 1. Collect the blood into K2 EDTA tubes.
 2. Divide it into 200 µL aliquots in labelled Protein LoBind tubes. One extraction uses 200 µL and gives 3–10 µg of DNA.
-3. Keep the aliquots for the first extractions at 4 °C. Freeze the rest immediately.
+3. Keep the aliquots for the extractions at 4 °C. Freeze the spare aliquots immediately as a backup.
 4. Thaw each aliquot only once, at 37 °C for 10–15 minutes. Invert it more than 15 times before use.
-5. Store extracted DNA in Buffer LTE at 4 °C. PacBio reports stability for several months. Avoid freeze-thaw cycles of extracted DNA.
+5. Store extracted DNA in Buffer LTE at 4 °C. PacBio reports stability for several months. For longer storage, freeze it in single-use aliquots. Thaw each aliquot once.
 
 The PacBio sections we read do not state a freezer temperature. Confirm that −20 °C is acceptable before long storage at that temperature.
 
@@ -133,14 +145,14 @@ The MinION Mk1D pack includes five FLO-MIN114 flow cells and one SQK-LSK114 kit 
 
 | Cell | Use | Reactions | Loads |
 |---|---|---|---|
-| 1 | Person A. The first library is the test run. | 1 | 2 |
-| 2 | Person A | 1 | 2 |
-| 3 | Person B | 1 | 2 |
-| 4 | Person B | 1 | 2 |
-| 5 | Reserve. Repeat a failed cell, or add depth for one person. | 1 | 2 |
+| 1 | Person A. The first library is the test run. | 1 | 1 |
+| 2 | Person A | 1 | 1 |
+| 3 | Person B | 1 | 1 |
+| 4 | Person B | 1 | 1 |
+| 5 | Reserve. Repeat a failed cell, or add depth for one person. | 1 | 1 |
 | — | Spare reaction | 1 | — |
 
-The plan assumes about two loads per reaction. Measure the first finished library to confirm this. If one reaction gives one load, load each cell once.
+Budget one load per reaction until you measure the first finished library. Two loads need at least 600 ng of finished library. New users often recover 350–500 ng. A second load also needs a second priming, and the kit's priming reagents limit reloads (see section 6).
 
 Give each person their own flow cells. Wash and reload a cell only with the same person's library. A wash removes most of the previous library but can leave some, and stray reads from another person can appear as variants.
 
@@ -148,9 +160,9 @@ A wash clears blocked pores. It does not restore spent pores. Five cells give ab
 
 A MinION runs one flow cell at a time. Each cell runs for up to about 72 hours. Four cells take about 12–15 days of sequencing.
 
-Coverage adds up across cells. A person sequenced to 15× can be topped up to 30× later. Re-basecall all POD5 files with one Dorado model before you merge them. Keep the flow cell and kit chemistry the same.
+Coverage adds up across cells. A person sequenced to about 15× can be topped up to 30× later. Re-basecall all POD5 files with one Dorado model before you merge them. Keep the flow cell and kit chemistry the same.
 
-**Depth.** About 15× supports CpG methylation at gene and region level and calls most common variants. It misses a real share of variants carried on only one chromosome copy. About 20× is the minimum for health questions. 30× is the clinical standard and supports phasing. For planning, one cell yields about 10–30 Gb. This range is an estimate. Measure the yield of the first cell.
+**Depth.** About 15× supports CpG methylation at gene and region level and calls most common variants. It misses a real share of variants carried on only one chromosome copy. 30× is the clinical standard and supports phasing. For planning, one cell yields about 10–30 Gb. At about 24 Gb per cell, two cells give about 13×, not 15×. This range is an estimate. Measure the yield of the first cell, and report the measured coverage.
 
 **Cost.** A 30× genome on a MinION needs about 4–6 cells at [$840 each](https://store.nanoporetech.com/us/flow-cell-r10-4-1-114.html). Academic cores quote about $1,500–2,000 for a 25–30× nanopore genome with 5mC and 5hmC calls. [JHU CIDR pricing, April 2026](https://cidr.jhmi.edu/xtras/shared/documents/pricing.pdf).
 
@@ -158,7 +170,7 @@ Coverage adds up across cells. A person sequenced to 15× can be topped up to 30
 
 | Stage | Storage | Limit |
 |---|---|---|
-| Whole blood | Frozen aliquots | Months |
+| Whole blood | 4 °C | 2 days. Frozen aliquots are a backup only. |
 | Extracted DNA | 4 °C in Buffer LTE | Several months |
 | Finished library | 4 °C in LoBind tubes | ONT saw no significant loss at 12 weeks |
 | Finished library, long term | −80 °C | ONT saw lower output after 12 weeks at −20 °C |
@@ -167,8 +179,11 @@ Coverage adds up across cells. A person sequenced to 15× can be topped up to 30
 1. Draw and aliquot blood for both people in one session.
 2. Extract both samples in one session. Let the DNA rest overnight.
 3. Measure both samples in one session.
-4. Prepare all libraries in one session. Store them at 4 °C.
-5. Sequence the cells in order. Reload from the stored libraries.
+4. Prepare person A's first library alone. Load cell 1 and measure the library yield.
+5. Prepare the remaining libraries in one session if cell 1 runs well. Store them at 4 °C.
+6. Sequence the cells in order. Reload a cell only if library and priming reagents remain.
+
+A shared mistake across four preparations would cost four reactions. The first library alone puts one reaction at risk.
 
 Thaw each kit reagent once per session and keep it on ice. Return it to −20 °C promptly.
 
@@ -184,13 +199,15 @@ Thaw each kit reagent once per session and keep it on ice. Return it to −20 °
 6. Follow the priming and loading section for the exact flow-cell format.
 7. Record the loaded library amount and the remaining library's storage conditions.
 
-Use the manufacturer's volumes, mixing methods, temperatures, timing, and pause points as the reference. Record chosen departures in the [adaptation register](/adaptations). The Ligation Adapter is kit-specific. The current MinION procedure includes BSA in the priming mixture. The owned albumin is NEB B9211S at 20 mg/mL. The priming mix needs about 240 µg, which is about 12 µL of this product. Confirm the volume against the saved revision. Avoid introducing air over the sensor array.
+Use the manufacturer's volumes, mixing methods, temperatures, timing, and pause points as the reference. Record chosen departures in the [adaptation register](/adaptations). The Ligation Adapter is kit-specific. The current MinION procedure includes bovine serum albumin (BSA) in the priming mixture, and ONT names Invitrogen AM2616. This bench uses NEB B9211S, a recombinant human albumin at 20 mg/mL, as an approved substitution. ONT calls the BSA recommended, not required. The priming mix needs about 240 µg, which is about 12 µL of B9211S. Confirm the volume against the saved revision. Record the albumin used for each priming. The [adaptation register](/adaptations) records this departure. Avoid introducing air over the sensor array.
 
 Load the amount the protocol specifies. Store the remaining library at 4 °C for reloads. [ONT library stability](https://nanoporetech.com/document/requirements/library-stability).
 
-Watch the first hour of each run: pore activity, read count, quality, and read length. If the run looks poor, stop and wash the cell. Find the cause before you load more library.
+After adapter ligation, clean up with the kit's Long Fragment Buffer or Short Fragment Buffer. Never wash the ligated library with ethanol. Ethanol damages the motor protein.
 
-Each priming uses the kit's Flow Cell Flush and Flow Cell Tether, including priming after a wash. Count the primings the kit supports before you plan reloads. [ONT SQK-LSK114 bench instructions](https://nanoporetech.com/document/genomic-dna-by-ligation-sqk-lsk114).
+Watch the first hour of each run: pore activity, read count, quality, and read length. Keep a productive run going. Stop and wash the cell only if the run is clearly poor. Find the cause before you load more library.
+
+**Count the primings before you plan reloads.** Each priming uses the kit's Flow Cell Flush and Flow Cell Tether, including priming after a wash. One SQK-LSK114 kit has enough for about six primings. Confirm this against the kit's contents list. Four cells with one reload each need eight primings. Plan one load per cell, or buy ONT's Flow Cell Priming Kit (EXP-FLP004) before any reloads. [ONT SQK-LSK114 bench instructions](https://nanoporetech.com/document/genomic-dna-by-ligation-sqk-lsk114).
 
 Preserve native DNA for methylation analysis. PCR amplification and bisulfite conversion are excluded from this preparation. Do not substitute an amplification workflow to rescue a sample intended for native methylation measurement.
 
@@ -202,13 +219,13 @@ The first personal validation uses whole-genome acquisition with adaptive sampli
 
 1. Enter the private sample and run codes in MinKNOW.
 2. Confirm SQK-LSK114 and the actual flow-cell identity in the run setup.
-3. Enable POD5 retention and record output paths before starting.
+3. Enable POD5 retention and record output paths before starting. Write the run to the host's local SSD. Never write a run directly to network storage. A network outage can stop the run.
 4. Record the basecalling configuration and complete model identifiers.
 5. Save the run settings, run report, software versions, and timestamps.
 6. Monitor acquisition, disk space, yield, quality, pore activity, and temperature.
 7. Use the manufacturer's troubleshooting and wash instructions when a problem occurs.
 8. Record the reason and time for any pause, wash, reload, or stop.
-9. Verify checksums after copying the raw data to a second private storage location.
+9. Copy the raw data to a second private storage location after the run. Verify the checksums.
 
 Choose sequencing duration from observed performance and the coverage objective. A flow-cell count or elapsed time cannot guarantee coverage. For planning, 30× across a 3.1 Gb reference requires about 93 Gb of aligned bases before accounting for uneven coverage. Measure callable positions and per-site methylation coverage before interpreting a result.
 
