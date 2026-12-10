@@ -1,7 +1,7 @@
 ---
 title: OpenLab adaptations to test
 sub: Affordable methods, their limits, and the measurements that would support them
-updated: 2026-09-06
+updated: 2026-12-05
 badge: Methods to test
 ---
 
@@ -60,7 +60,7 @@ The [caffeine and vitamin C exercises](/colorimetry) remain useful instrument te
 
 **Availability:** The ONT US price list showed no Flongle flow cell and no adapter on 2026-09-07. Ask ONT sales before you plan a Flongle pilot.
 
-**Substitute:** Load the library on a MinION flow cell and stop the run after one to two hours. Read the length distribution in MinKNOW. Recover the cell with the Flow Cell Wash Kit, EXP-WSH004, and reload it later. Sequence the Lambda control library first. A poor control run indicates the preparation. A good control followed by a poor sample run indicates the extraction.
+**Substitute:** Load the library on a MinION flow cell and stop the run after one to two hours. Read the length distribution in MinKNOW. Recover the cell with the Flow Cell Wash Kit, EXP-WSH004, and reload it later. The 2026-12-05 plan skips the Lambda control, so the first hour of the first sample run serves as the pilot. Without a control, a poor first run can come from the extraction or the preparation. Use the extraction QC results to separate them.
 
 **Departure:** Read lengths reflect extraction, library selection, and sequencing. They do not measure the input size distribution. A wash does not restore pores that a contaminated library has blocked.
 
@@ -80,6 +80,30 @@ The [caffeine and vitamin C exercises](/colorimetry) remain useful instrument te
 
 **Current status:** Alternative equipment retained for testing. PacBio explicitly permits a heat block or water bath with periodic agitation in its cited blood lysis procedure. Other incubation substitutions require separate review. [PacBio blood procedure, REV04](https://www.pacb.com/wp-content/uploads/Procedure-checklist-Extracting-HMW-DNA-from-human-whole-blood-using-Nanobind-kits.pdf).
 
+## Skipping the Lambda control
+
+**Departure:** Skip the Lambda control that ONT recommends for new users. The first sample library is the test run.
+
+**Access reason:** Kit reactions and flow cells limit this project. The SQK-LSK114 kit has six reactions and the pack has five flow cells. Sample DNA is plentiful: one blood draw gives many 200 µL aliquots, each with 3–10 µg of DNA.
+
+**Possible failure:** A poor first run can come from the extraction or the library preparation. A Lambda control would separate the two.
+
+**Test:** Record extraction QC before the library. Prepare the first library alone and measure it. Watch the first hour of the run while it continues. If the run is clearly poor, stop, wash, and find the cause before you load more library.
+
+**Current status:** Chosen for the first two-person run on 2026-12-05.
+
+## Recombinant albumin in the priming mix
+
+**Departure:** Use NEB B9211S, a recombinant human albumin at 20 mg/mL, in place of the bovine serum albumin that ONT names (Invitrogen AM2616, 50 mg/mL).
+
+**Access reason:** B9211S was approved and bought. It is glycerol-free. ONT calls the BSA addition recommended, not required.
+
+**Possible failure:** Lower output than ONT-specified BSA would give. The worst case is the output of a run without BSA.
+
+**Test:** Add about 240 µg, which is about 12 µL of B9211S. Record the albumin used for each priming. Compare the pore occupancy and output with ONT's typical figures.
+
+**Current status:** Chosen for the first two-person run. Confirmed 2026-12-10.
+
 ## Mixing, tube types, and elution
 
 **Original proposals retained for review:** Wide-bore tips, gentle mixing after extraction, common LoBind tubes, and warming elution buffer to 60°C.
@@ -91,6 +115,8 @@ The [caffeine and vitamin C exercises](/colorimetry) remain useful instrument te
 Keep gentle handling of purified long DNA as a separate proposal from lysis mixing. Record where each method is used. Tube substitution can be tested on split material by comparing DNA recovery and UV purity. A viscous or cloudy eluate needs review because appearance alone cannot identify the cause.
 
 **Current status:** Do not use the former “never vortex” instruction across every stage. Review the original warming proposal after identifying the kit. Retain any tested substitution with its results and limits.
+
+PacBio requires Protein LoBind tubes for the blood extraction. It states that DNA LoBind tubes are less effective against carryover contamination at that stage. ONT lists DNA LoBind tubes for library preparation. A recovery test holds diluted DNA in each tube type and measures it at 0 hours, 1 hour, and overnight. A drop beyond the measurement noise shows loss to the tube wall.
 
 ## Printed magnetic rack and short bead drying
 
@@ -106,7 +132,7 @@ Keep gentle handling of purified long DNA as a separate proposal from lysis mixi
 
 ## Limited-force centrifuge
 
-The owned mini centrifuge reaches 2,680 × g. The cited PacBio blood procedure includes a 10,000 × g recovery spin. Borrowing a suitable centrifuge or testing another recovery method remain options.
+The owned mini centrifuge reaches 2,680 × g. The cited PacBio blood procedure includes a 10,000 × g recovery spin. For the first two-person run, borrow a centrifuge that reaches 10,000 × g. Test a lower-force recovery method later, on spare blood.
 
 Record the retained liquid or DNA on the disk and the recovered mass when comparing a lower-force method. Increasing time does not automatically reproduce the reference recovery. Confirm the kit-specific step before designing that comparison.
 
@@ -132,7 +158,19 @@ The owned Protein LoBind tubes match the cited extraction procedure. They were p
 
 The former 20–40 Gb yield, three-to-four-cell 30× estimate, and 30–50× target-coverage prediction are planning history. Actual yield, mapping, enrichment, and callable coverage decide the next run. The first personal genome and methylome validation uses adaptive sampling off to simplify coverage assessment.
 
-**Current status:** Wash and enrichment experiments remain in scope. Neither a fixed clock time nor a fixed occupancy threshold guarantees benefit.
+**Current status:** Wash and enrichment experiments remain in scope. Neither a fixed clock time nor a fixed occupancy threshold guarantees benefit. A wash clears blocked pores. It does not restore spent pores, so washes cannot add output beyond the cell's pore supply.
+
+## Topping up a run without a wash
+
+**Departure:** Pause a run, add more of the same person's library through the SpotON port, and resume. No wash and no new priming.
+
+**Access reason:** One kit has priming reagents for six primings. A top-up uses none.
+
+**Possible failure:** Air over the sensor array, or no gain when the pores are blocked. ONT has no public LSK114 MinION procedure for this step. Community training material describes it.
+
+**Test:** Top up only when occupancy is low and most pores are available. Compare output in the hour before and after. Wash instead when unavailable pores build up.
+
+**Current status:** Proposed for the first two-person run, 2026-12-10.
 
 ## Recording an adaptation
 
